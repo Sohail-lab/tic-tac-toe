@@ -17,6 +17,7 @@ class SoundService {
     await _audioPlayer.setSource(AssetSource('sounds/x.mp3'));
     await _audioPlayer.setSource(AssetSource('sounds/o.mp3'));
     await _audioPlayer.setSource(AssetSource('sounds/click.mp3'));
+    await _audioPlayer.setSource(AssetSource('sounds/confetti.mp3'));
   }
 
   Future<void> playSound(String sound) async {

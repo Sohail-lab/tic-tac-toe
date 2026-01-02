@@ -2,6 +2,8 @@ import 'dart:math';
 import 'dart:ui';
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
+import '../services/provider.dart';
+import '../services/sound_service.dart';
 
 class OfflineBoard extends StatefulWidget {
   const OfflineBoard({super.key});
@@ -15,6 +17,7 @@ class _OfflineBoardState extends State<OfflineBoard> {
   bool isXturn = Random().nextBool();
   String winner = "";
   List<int> winningTiles = [];
+  final soundService = locator<SoundService>();
 
   double overlayOpacity = 0.0;
   late ConfettiController _confettiController;
@@ -29,6 +32,10 @@ class _OfflineBoardState extends State<OfflineBoard> {
   void dispose() {
     _confettiController.dispose();
     super.dispose();
+  }
+
+  void playWinSound() {
+    soundService.playSound('confetti');
   }
 
   @override
@@ -94,7 +101,10 @@ class _OfflineBoardState extends State<OfflineBoard> {
                     bool isWinningTile = winningTiles.contains(index);
         
                     return GestureDetector(
-                      onTap: () => _onTileTap(index),
+                      onTap: () {
+                        soundService.playSound(isXturn ? 'x' : 'o');
+                        _onTileTap(index);
+                      },
                       child: AnimatedContainer(
                         duration: Duration(milliseconds: 500),
                         decoration: BoxDecoration(
@@ -245,6 +255,7 @@ class _OfflineBoardState extends State<OfflineBoard> {
           winner = "$a Wins!";
           winningTiles = pattern; // Store winning tile indexes
           overlayOpacity = 1.0;
+          playWinSound();
           _confettiController.play();
         });
         // _showWinnerDialog(winner);
